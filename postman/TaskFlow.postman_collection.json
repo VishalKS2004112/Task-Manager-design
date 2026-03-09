@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "TaskFlow API",
+    "_postman_id": "taskflow-full-collection",
+    "description": "Complete TaskFlow API collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "userId", "value": "1" },
+    { "key": "taskId", "value": "1" },
+    { "key": "commentId", "value": "1" },
+    { "key": "jobId", "value": "1" }
+  ],
+  "item": [
+
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth","register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\"name\":\"John Doe\",\n\"email\":\"john@example.com\",\n\"password\":\"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\"email\":\"john@example.com\",\n\"password\":\"Password@123\"\n}"
+            }
+          },
+          "event":[
+            {
+              "listen":"test",
+              "script":{
+                "exec":[
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set('token', jsonData.token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/users","host":["{{baseUrl}}"],"path":["users"]}
+          }
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/users/{{userId}}","host":["{{baseUrl}}"],"path":["users","{{userId}}"]}
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/users/{{userId}}","host":["{{baseUrl}}"],"path":["users","{{userId}}"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"name\":\"Updated User\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/users/{{userId}}","host":["{{baseUrl}}"],"path":["users","{{userId}}"]}
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Tasks",
+      "item":[
+        {
+          "name":"Create Task",
+          "request":{
+            "method":"POST",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/tasks","host":["{{baseUrl}}"],"path":["tasks"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"title\":\"First Task\",\n\"description\":\"Task description\",\n\"status\":\"pending\"\n}"
+            }
+          }
+        },
+        {
+          "name":"List Tasks",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/tasks","host":["{{baseUrl}}"],"path":["tasks"]}
+          }
+        },
+        {
+          "name":"Get Task",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/tasks/{{taskId}}","host":["{{baseUrl}}"],"path":["tasks","{{taskId}}"]}
+          }
+        },
+        {
+          "name":"Update Task",
+          "request":{
+            "method":"PUT",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/tasks/{{taskId}}","host":["{{baseUrl}}"],"path":["tasks","{{taskId}}"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"title\":\"Updated Task\",\n\"status\":\"completed\"\n}"
+            }
+          }
+        },
+        {
+          "name":"Delete Task",
+          "request":{
+            "method":"DELETE",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/tasks/{{taskId}}","host":["{{baseUrl}}"],"path":["tasks","{{taskId}}"]}
+          }
+        }
+      ]
+    },
+
+    {
+      "name":"Comments",
+      "item":[
+        {
+          "name":"Create Comment",
+          "request":{
+            "method":"POST",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/comments","host":["{{baseUrl}}"],"path":["comments"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"taskId\":1,\n\"content\":\"This is a comment\"\n}"
+            }
+          }
+        },
+        {
+          "name":"List Comments",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/comments","host":["{{baseUrl}}"],"path":["comments"]}
+          }
+        },
+        {
+          "name":"Update Comment",
+          "request":{
+            "method":"PUT",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/comments/{{commentId}}","host":["{{baseUrl}}"],"path":["comments","{{commentId}}"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"content\":\"Updated comment\"\n}"
+            }
+          }
+        },
+        {
+          "name":"Delete Comment",
+          "request":{
+            "method":"DELETE",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/comments/{{commentId}}","host":["{{baseUrl}}"],"path":["comments","{{commentId}}"]}
+          }
+        }
+      ]
+    },
+
+    {
+      "name":"Jobs",
+      "item":[
+        {
+          "name":"Create Job",
+          "request":{
+            "method":"POST",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/jobs","host":["{{baseUrl}}"],"path":["jobs"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"title\":\"Backend Developer\",\n\"company\":\"TaskFlow\",\n\"location\":\"Remote\"\n}"
+            }
+          }
+        },
+        {
+          "name":"List Jobs",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/jobs","host":["{{baseUrl}}"],"path":["jobs"]}
+          }
+        },
+        {
+          "name":"Get Job",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/jobs/{{jobId}}","host":["{{baseUrl}}"],"path":["jobs","{{jobId}}"]}
+          }
+        },
+        {
+          "name":"Update Job",
+          "request":{
+            "method":"PUT",
+            "header":[
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url":{"raw":"{{baseUrl}}/jobs/{{jobId}}","host":["{{baseUrl}}"],"path":["jobs","{{jobId}}"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n\"title\":\"Senior Backend Developer\"\n}"
+            }
+          }
+        },
+        {
+          "name":"Delete Job",
+          "request":{
+            "method":"DELETE",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":{"raw":"{{baseUrl}}/jobs/{{jobId}}","host":["{{baseUrl}}"],"path":["jobs","{{jobId}}"]}
+          }
+        }
+      ]
+    }
+
+  ]
+}
