@@ -16,11 +16,13 @@ DELETE – remove data
 
 All APIs follow a common base URL:
 /api/v1
+Example:
+http://localhost:5432/api/v1/tasks
 
 The v1 represents the API version.
 Using versioning ensures that if the API changes in the future, a new version like /api/v2 can be introduced without breaking existing applications.
 
-22. System Resources
+2. System Resources
 Before designing the APIs, I first identified the main resources in the system.
 Resources represent the main entities that would normally be stored in the database and managed by the backend.
 

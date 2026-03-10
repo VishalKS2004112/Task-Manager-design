@@ -27,7 +27,7 @@ exp	      Token expiration time
 
 Example token payload:
 {
-  "sub": 1,
+  "sub": "550e8400-e29b-41d4-a716-446655440000",
   "email": "john@example.com",
   "role": "user",
   "iat": 1710000000,
